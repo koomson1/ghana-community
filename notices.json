@@ -1,0 +1,119 @@
+{
+  "announcements": [
+    {
+      "id": "uk-passport",
+      "title": "Passport applications are delayed",
+      "body": "The Ghana High Commission in London says its passport payment system has technical problems, so applications are taking longer. This affects the UK and Ireland.",
+      "date": "2026-12-23",
+      "until": "2027-01-31",
+      "link": "https://theheraldghana.com/?p=67931",
+      "state": "GBR,IRL"
+    },
+    {
+      "id": "ca-consulates",
+      "title": "Vancouver and Calgary consulates are closed",
+      "body": "Calgary is closed from December 21, 2026 to January 21, 2027. Vancouver is closed until further notice. Use the Toronto consulate or the High Commission in Ottawa.",
+      "date": "2026-11-23",
+      "until": "2027-01-21",
+      "link": "https://yen.com.gh/ghana/316430-ghana-high-commission-closes-honorary-consulates-vancouver-calgary-canada/",
+      "state": "CAN"
+    },
+    {
+      "id": "nl-townhall",
+      "title": "President Mahama met Ghanaians in Amsterdam",
+      "body": "The President held a town hall meeting with the community during his official visit to the Netherlands.",
+      "date": "2026-12-06",
+      "until": "2027-01-31",
+      "link": "https://thehague.mfa.gov.gh/?lang=en",
+      "state": "NLD"
+    },
+    {
+      "id": "za-advice",
+      "title": "Check safety advice before you travel",
+      "body": "In June 2026, Ghana advised its nationals to avoid non-essential travel to South Africa until further notice. Ask the High Commission in Pretoria if this still applies.",
+      "date": "2026-06-01",
+      "link": "https://www.graphic.com.gh/news/general-news/ghana-advises-against-non-essential-travel-to-south-africa.html",
+      "state": "ZAF"
+    },
+    {
+      "id": "us-embassy-site",
+      "title": "Embassy website problems",
+      "body": "On November 24, the Embassy of Ghana in Washington, DC said its website was having technical problems and shared other links for passports and visas.",
+      "date": "2026-11-24",
+      "until": "2027-01-31",
+      "link": "https://yen.com.gh/world/316299-embassy-ghana-washington-dc-announces-website-technical-difficulties/",
+      "state": "USA"
+    },
+    {
+      "id": "ga-ghanafest",
+      "title": "GhanaFest Atlanta is postponed",
+      "body": "A storm postponed the October 10 festival. The Ghana Council of Georgia will announce a new date.",
+      "date": "2026-10-09",
+      "link": "https://ghanacouncilofgeorgia.org/",
+      "state": "GA"
+    },
+    {
+      "id": "il-ghanafest",
+      "title": "GhanaFest Chicago is looking for 2027 partners",
+      "body": "The Ghana National Council of Metropolitan Chicago is inviting partners for the festival's 38th year.",
+      "link": "https://www.gnc-chicago.org/ghanafest",
+      "state": "IL"
+    },
+    {
+      "id": "holiday",
+      "title": "Monday, December 28 is a public holiday in Ghana",
+      "body": "Banks and government offices in Ghana may be closed.",
+      "date": "2026-12-21",
+      "until": "2026-12-28",
+      "link": "https://www.pulse.com.gh/story/ghana-declares-monday-28-december-2026-public-holiday-2026122119252000451"
+    },
+    {
+      "id": "nurses",
+      "title": "Columbus and Ghana sign nursing agreement",
+      "body": "The City of Columbus and Ghana signed a memorandum in September 2026 to open job pathways for qualified Ghanaian nurses.",
+      "date": "2026-09-17",
+      "link": "https://www.myjoyonline.com/ghanaian-nurses-set-for-us-opportunities-as-gea-brokers-columbus-partnership/",
+      "state": "OH"
+    }
+  ],
+  "events": [
+    {
+      "id": "gma-usa",
+      "kind": "party",
+      "title": "Ghana Music Awards USA 2027",
+      "date": "2027-08-14",
+      "place": "Hyatt Regency Princeton",
+      "address": "Princeton, NJ",
+      "details": "Ghanaian music and culture. See strategicticketing.com for tickets.",
+      "state": "NJ"
+    },
+    {
+      "id": "ugaana",
+      "kind": "party",
+      "title": "University of Ghana Alumni 10th anniversary",
+      "date": "2027-09-17",
+      "place": "Hilton Washington DC/Rockville",
+      "address": "Rockville, MD",
+      "details": "September 17 to 19. Register at ugaana.org.",
+      "state": "MD,DC,VA"
+    },
+    {
+      "id": "independence",
+      "kind": "party",
+      "title": "Ghana Independence Day",
+      "date": "2027-03-06",
+      "place": "Everywhere",
+      "details": "Ghana turns 70. Check with your association or church for local celebrations."
+    },
+    {
+      "id": "ghanapic",
+      "kind": "party",
+      "title": "GhanapicOhio picnic and Ghana Day in Ohio",
+      "date": "2027-08-14",
+      "place": "Maloney Park",
+      "address": "1701 Joyce Ave, Columbus, OH 43219",
+      "details": "Held every second Saturday in August. Confirm the 2027 date and park with the organizers.",
+      "state": "OH"
+    }
+  ]
+}
