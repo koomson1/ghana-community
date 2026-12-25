@@ -7,7 +7,17 @@
       "date": "2026-12-23",
       "until": "2027-01-31",
       "link": "https://theheraldghana.com/?p=67931",
-      "state": "GBR,IRL"
+      "state": "GBR,IRL",
+      "sections": [
+        {
+          "heading": "Who this affects",
+          "text": "Ghanaians applying for a passport in the United Kingdom and Ireland."
+        },
+        {
+          "heading": "What to do",
+          "text": "If your application or payment is stuck, call the High Commission passport and visa office on +44 20 3302 2288. Check the notice below for updates."
+        }
+      ]
     },
     {
       "id": "ca-consulates",
@@ -16,7 +26,21 @@
       "date": "2026-11-23",
       "until": "2027-01-21",
       "link": "https://yen.com.gh/ghana/316430-ghana-high-commission-closes-honorary-consulates-vancouver-calgary-canada/",
-      "state": "CAN"
+      "state": "CAN",
+      "sections": [
+        {
+          "heading": "Calgary",
+          "text": "Closed from December 21, 2026 to January 21, 2027."
+        },
+        {
+          "heading": "Vancouver",
+          "text": "Closed until further notice."
+        },
+        {
+          "heading": "Where to go instead",
+          "text": "Use the Consulate-General in Toronto, or the Ghana High Commission at 1 Clemow Ave, Ottawa, +1 365-608-5007."
+        }
+      ]
     },
     {
       "id": "nl-townhall",
@@ -50,7 +74,17 @@
       "body": "A storm postponed the October 10 festival. The Ghana Council of Georgia will announce a new date.",
       "date": "2026-10-09",
       "link": "https://ghanacouncilofgeorgia.org/",
-      "state": "GA"
+      "state": "GA",
+      "sections": [
+        {
+          "heading": "What was planned",
+          "text": "Saturday, October 10, 2026 at Blackburn Park in Brookhaven, with Samini performing."
+        },
+        {
+          "heading": "New date",
+          "text": "Not announced yet. The Ghana Council of Georgia will post it on its website."
+        }
+      ]
     },
     {
       "id": "il-ghanafest",

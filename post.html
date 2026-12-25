@@ -6,7 +6,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,sans-serif}
 header{background:#f6b800;color:#17120f;border-bottom:10px solid #00613d;padding:22px 20px 18px}header>*,main{max-width:640px;margin:0 auto}
 h1{font-size:30px;line-height:1.1}h2{font-size:22px;margin:34px 0 10px}h3{font-size:17px;margin:0}p{margin:6px 0}
-main{padding:8px 20px 60px}label,.l{display:block;font-weight:600;margin:16px 0 5px}label small{font-weight:400;color:var(--mut)}
+main{padding:8px 20px 60px}.tabs{max-width:640px;margin:16px auto 0;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.tabs [aria-pressed=true]{background:#f6b800;color:#17120f}.seg.s2{grid-template-columns:1fr 1fr}label,.l{display:block;font-weight:600;margin:16px 0 5px}label small{font-weight:400;color:var(--mut)}
 input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit}textarea{min-height:110px}
 button,.b{display:inline-grid;place-items:center;min-height:48px;padding:0 18px;border:0;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;background:var(--pan);color:inherit;text-decoration:none}
 .go{background:#f6b800;color:#17120f}.gr{background:#00613d;color:#fff}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
@@ -14,11 +14,12 @@ button,.b{display:inline-grid;place-items:center;min-height:48px;padding:0 18px;
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two>*{min-width:0}@media(max-width:420px){.two{grid-template-columns:1fr;gap:0}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.chips button{min-height:44px;padding:0 12px;font-weight:600}
 .it{border-bottom:1px solid var(--pan);padding:14px 0}.it .row{margin-top:8px}.it button{min-height:44px}.mut{color:var(--mut);font-size:15px}.it.old h3{opacity:.65}
-.box{background:var(--pan);border-radius:10px;padding:16px;margin-top:14px}#msg{font-weight:600;min-height:26px;margin-top:12px}:focus-visible{outline:3px solid #b3122b;outline-offset:2px}
+.pr{display:flex;gap:8px}.pr input{flex:1;min-width:0}.pr button{flex:none}.sc{border:1px solid var(--line);border-radius:10px;padding:4px 14px 14px;margin-top:12px}a{color:light-dark(#00613d,#f6b800)}.box{background:var(--pan);border-radius:10px;padding:16px;margin-top:14px}#msg{font-weight:600;min-height:26px;margin-top:12px}:focus-visible{outline:3px solid #b3122b;outline-offset:2px}
 ol{padding-left:22px}li{margin:6px 0}[hidden]{display:none!important}
 </style></head><body>
-<header><h1>Post to the app</h1><p>Announcements, parties and funerals</p></header>
-<main>
+<header><h1>Post to the app</h1><p>Announcements, events and listings</p></header>
+<nav class="tabs"><button type="button" data-m="posts" aria-pressed="true">Posts</button><button type="button" data-m="listings" aria-pressed="false">Listings</button></nav>
+<main id="posts">
 <h2 id="fh">New post</h2>
 <div class="seg" role="group" aria-label="Type of post"><button type="button" data-k="note">Announcement</button><button type="button" data-k="party">Party</button><button type="button" data-k="funeral">Funeral</button></div>
 <form id="f">
@@ -27,17 +28,38 @@ ol{padding-left:22px}li{margin:6px 0}[hidden]{display:none!important}
 <div class="n"><label for="until">Last day to show <small>(optional)</small></label><input id="until" type="date"></div>
 <div class="e"><label for="time">Time <small>(such as 8 pm)</small></label><input id="time" maxlength="40"></div></div>
 <div class="e"><label for="place">Venue</label><input id="place" maxlength="120"><label for="address">Address</label><input id="address" maxlength="200"></div>
-<label for="body">Details</label><textarea id="body" maxlength="1200"></textarea>
+<label for="body" id="bl">Short message</label><textarea id="body" maxlength="1200"></textarea>
+<div class="n"><div data-pic><label for="image">Main photo <small>(optional)</small></label><div class="pr"><input id="image" placeholder="photo-name.jpg"><button type="button" data-f>Choose photo</button></div><label for="imageText">What the photo shows <small>(read aloud to blind users)</small></label><input id="imageText" maxlength="200"></div>
+<h3 style="margin-top:26px">Sections on the full page</h3><p class="mut">Add a heading, text and a photo for each part, such as When and where, or What to bring.</p><div id="secs"></div><div class="row"><button type="button" id="addsec">Add a section</button></div></div>
 <div class="n"><label for="link">Web link <small>(optional, starts with https://)</small></label><input id="link" type="url" pattern="https://.*" title="Start the link with https://"></div>
 <label for="where">Who sees it</label><div class="chips" id="chips"></div><select id="where"></select>
 <p class="mut">Everyone sees it unless you choose one or more places.</p>
 <div class="row"><button class="go" id="add">Add to list</button><button type="button" id="cancel" hidden>Cancel editing</button></div>
 </form>
 <p id="msg" role="status"></p>
-<div class="box"><h3>Send to the app</h3><ol><li>Press Copy all posts.</li><li>Open GitHub, select everything in the editor, and paste.</li><li>Press Commit changes.</li></ol>
+<div class="box"><h3>Send to the app</h3><ol><li id="phs" hidden>Upload your new photos first: <a id="up" target="_blank" rel="noopener">open the images folder</a>, add the files saved in your Downloads, and press Commit changes.</li><li>Press Copy all posts.</li><li>Open GitHub, select everything in the editor, and paste.</li><li>Press Commit changes.</li></ol>
 <div class="row"><button class="gr" type="button" id="copy">Copy all posts</button><a class="b" id="gh" target="_blank" rel="noopener">Open GitHub</a></div>
 <p class="mut" id="un"></p></div>
 <h2>Posts in the app</h2><div id="list"></div>
+</main>
+<main id="listings" hidden>
+<h2 id="lh">New listing</h2>
+<div class="seg s2" role="group" aria-label="Type of listing"><button type="button" data-lk="businesses">Business</button><button type="button" data-lk="churches">Church</button><button type="button" data-lk="health">Health care</button><button type="button" data-lk="associations">Association</button></div>
+<form id="lf">
+<label for="l-name">Name</label><input id="l-name" required maxlength="120">
+<label for="l-cat">Category</label><select id="l-cat"></select>
+<div class="two"><div><label for="l-state">State or country</label><select id="l-state" required></select></div><div><label for="l-area">City</label><input id="l-area" required maxlength="60" list="l-cities"><datalist id="l-cities"></datalist></div></div>
+<div class="li"><label for="l-address">Full address <small>(used for directions)</small></label><input id="l-address" maxlength="200" placeholder="123 Main St, Columbus, OH 43229"></div>
+<label for="l-phone">Phone <small>(outside the US and Canada, start with + and the country code)</small></label><input id="l-phone" type="tel" maxlength="30">
+<div class="li"><label for="l-tag">Label</label><select id="l-tag"><option>Ghanaian</option><option>African</option><option>Local</option></select><p class="mut">Choose Local if you aren't sure who owns it.</p></div>
+<div class="as"><label for="l-web">Website <small>(optional, starts with https://)</small></label><input id="l-web" type="url" pattern="https://.*" title="Start the website with https://"></div>
+<label for="l-note" id="l-nl">Short description</label><textarea id="l-note" maxlength="400" style="min-height:84px"></textarea>
+<div class="row"><button class="go" id="l-add">Add to list</button><button type="button" id="l-cancel" hidden>Cancel editing</button></div>
+</form>
+<p id="l-msg" role="status" style="font-weight:600;min-height:26px"></p>
+<div class="box"><h3>Send to the app</h3><ol><li>Press Copy all listings.</li><li>Open GitHub, select everything in the editor, and paste.</li><li>Press Commit changes.</li></ol>
+<div class="row"><button class="gr" type="button" id="l-copy">Copy all listings</button><a class="b" id="l-gh" target="_blank" rel="noopener">Open GitHub</a></div><p class="mut" id="l-un"></p></div>
+<h2>Listings you added</h2><div id="l-list"></div>
 </main>
 <script>
 const P=[["United States", [["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"], ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"], ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"], ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"], ["MD", "Maryland"], ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"], ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"], ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"], ["NY", "New York"], ["NC", "North Carolina"], ["ND", "North Dakota"], ["OH", "Ohio"], ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"], ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"], ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"], ["DC", "Washington, DC"], ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"]]], ["Canada", [["CAN", "Canada"]]], ["Europe", [["GBR", "United Kingdom"], ["IRL", "Ireland"], ["DEU", "Germany"], ["NLD", "Netherlands"], ["BEL", "Belgium"], ["FRA", "France"], ["ITA", "Italy"], ["ESP", "Spain"], ["SWE", "Sweden"], ["DNK", "Denmark"], ["NOR", "Norway"], ["FIN", "Finland"], ["CHE", "Switzerland"], ["AUT", "Austria"]]], ["Middle East", [["TUR", "Türkiye"], ["ARE", "United Arab Emirates"], ["QAT", "Qatar"], ["SAU", "Saudi Arabia"], ["KWT", "Kuwait"], ["ISR", "Israel"]]], ["Asia", [["IND", "India"], ["JPN", "Japan"], ["KOR", "South Korea"], ["CHN", "China"], ["HKG", "Hong Kong"], ["SGP", "Singapore"], ["MYS", "Malaysia"], ["THA", "Thailand"]]], ["Australia and New Zealand", [["AUS", "Australia"], ["NZL", "New Zealand"]]], ["Africa", [["GHA", "Ghana"], ["NGA", "Nigeria"], ["CIV", "Côte d'Ivoire"], ["TGO", "Togo"], ["KEN", "Kenya"], ["ZAF", "South Africa"], ["LBR", "Liberia"], ["GMB", "The Gambia"], ["BFA", "Burkina Faso"], ["ZMB", "Zambia"], ["BWA", "Botswana"], ["EGY", "Egypt"]]]],$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -47,22 +69,27 @@ const nm=c=>c==='USA'?'All US states':P.flatMap(g=>g[1]).find(x=>x[0]===c)?.[1]|
 const local=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 $('where').innerHTML='<option value="">Add a place</option><option value="USA">All US states</option>'+P.map(([g,a])=>`<optgroup label="${g}">${a.map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join('')}</optgroup>`).join('');
 if(own)$('gh').href=`https://github.com/${own}/${rep}/edit/main/notices.json`;else $('gh').hidden=true;
+$('up').href=own?`https://github.com/${own}/${rep}/upload/main/images`:'https://github.com';
 const say=t=>$('msg').textContent=t;
 function chips(){$('chips').innerHTML=ch.map(c=>`<button type="button" data-c="${c}" aria-label="Remove ${esc(nm(c))}">${esc(nm(c))} ×</button>`).join('')||'<span class="mut">Everyone</span>'}
-function form(k){kind=k;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));document.querySelectorAll('.n').forEach(x=>x.hidden=k!=='note');document.querySelectorAll('.e').forEach(x=>x.hidden=k==='note');$('dl').textContent=k==='note'?'Date posted':'Date of the event';$('date').required=k!=='note'}
-function clear(){ed=null;$('f').reset();$('date').value=kind==='note'?local():'';ch=[];chips();$('fh').textContent='New post';$('add').textContent='Add to list';$('cancel').hidden=true}
+function form(k){kind=k;document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));document.querySelectorAll('.n').forEach(x=>x.hidden=k!=='note');document.querySelectorAll('.e').forEach(x=>x.hidden=k==='note');$('dl').textContent=k==='note'?'Date posted':'Date of the event';$('date').required=k!=='note';$('bl').textContent=k==='note'?'Short message':'Details'}
+function sec(x={}){const n=$('secs').children.length+1,d=document.createElement('div');d.className='sc';d.dataset.pic='';const i=Date.now().toString(36)+n;d.innerHTML=`<label for="h${i}">Heading</label><input id="h${i}" data-s="heading" maxlength="120"><label for="t${i}">Text</label><textarea id="t${i}" data-s="text" maxlength="3000"></textarea><label for="p${i}">Photo <small>(optional)</small></label><div class="pr"><input id="p${i}" data-s="image" placeholder="photo-name.jpg"><button type="button" data-f>Choose photo</button></div><label for="a${i}">What the photo shows</label><input id="a${i}" data-s="imageText" maxlength="200"><div class="row"><button type="button" data-x>Remove section</button></div>`;$('secs').append(d);d.querySelectorAll('[data-s]').forEach(e=>e.value=x[e.dataset.s]||'');return d}
+// Makes a smaller copy of the photo with a safe name and saves it, ready to upload.
+let pbox=null;const fp=document.createElement('input');fp.type='file';fp.accept='image/*';fp.hidden=true;fp.id='fp';document.body.append(fp);
+fp.addEventListener('change',async()=>{const f=fp.files[0];fp.value='';if(!f)return;try{const m=await createImageBitmap(f),z=Math.min(1,1600/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*z);c.height=Math.round(m.height*z);c.getContext('2d').drawImage(m,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82)),n=(f.name.replace(/\.[^.]*$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'photo')+'-'+Date.now().toString(36)+'.jpg',a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);pbox.querySelector('#image,[data-s=image]').value=n;$('phs').hidden=false;say(`Saved ${n} to your Downloads. Upload it to the images folder on GitHub.`)}catch{say('That photo could not be opened. Try a JPG or PNG.')}});
+function clear(){ed=null;$('f').reset();$('secs').innerHTML='';$('date').value=kind==='note'?local():'';ch=[];chips();$('fh').textContent='New post';$('add').textContent='Add to list';$('cancel').hidden=true}
 function list(){const t=local(),all=[...D.announcements.map((x,i)=>[x,'announcements',i]),...D.events.map((x,i)=>[x,'events',i])];
 $('list').innerHTML=all.map(([x,k,i])=>{const gone=k==='events'?x.date<t:x.until&&x.until<t;return`<article class="it ${gone?'old':''}"><h3>${esc(x.title)}</h3><p class="mut">${k==='events'?(x.kind==='funeral'?'Funeral':'Party'):'Announcement'}${x.date?', '+esc(x.date):''}. ${x.state?esc(x.state.split(',').map(nm).join(', ')):'Everyone'}.${gone?' No longer showing.':''}</p><div class="row"><button type="button" data-e="${k},${i}">Edit</button><button type="button" data-d="${k},${i}">Delete</button></div></article>`}).join('')||'<p class="mut">No posts yet.</p>';
 $('un').textContent=dirty?'You have changes that are not in the app yet.':''}
 $('f').addEventListener('submit',e=>{e.preventDefault();if(!D)return;const v=i=>$(i).value.trim(),k=kind==='note'?'announcements':'events',o={};
 o.id=ed?.x.id||(kind+'-'+Date.now().toString(36));if(k==='events')o.kind=kind;o.title=v('title');if(!o.title){say('Add a title.');return}
-const put=(a,b)=>{if(b)o[a]=b};if(k==='announcements'){put('body',v('body'));put('date',v('date'));put('until',v('until'));put('link',v('link'))}else{o.date=v('date');put('time',v('time'));put('place',v('place'));put('address',v('address'));put('details',v('body'))}put('state',ch.join(','));
+const put=(a,b)=>{if(b)o[a]=b};if(k==='announcements'){put('body',v('body'));put('date',v('date'));put('until',v('until'));put('link',v('link'));put('image',v('image'));if(v('image'))put('imageText',v('imageText'));const s=[...$('secs').children].map(d=>{const q={};d.querySelectorAll('[data-s]').forEach(e=>{if(e.value.trim())q[e.dataset.s]=e.value.trim()});return q}).filter(q=>q.heading||q.text||q.image);if(s.length)o.sections=s}else{o.date=v('date');put('time',v('time'));put('place',v('place'));put('address',v('address'));put('details',v('body'))}put('state',ch.join(','));
 if(ed&&ed.k===k)D[k][ed.i]=o;else{if(ed)D[ed.k].splice(ed.i,1);D[k].unshift(o)}dirty=true;clear();list();say(`"${o.title}" is in the list. Now copy all posts and paste them into GitHub.`)});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.k){form(d.k);if(!ed)$('date').value=d.k==='note'?local():''}
 if(d.c){ch=ch.filter(x=>x!==d.c);chips()}
-if(b.id==='cancel')clear();
-if(d.e){const[k,i]=d.e.split(','),x=D[k][i];form(k==='events'?x.kind:'note');clear();ed={k,i:+i,x};for(const f of['title','date','until','time','place','address','link'])$(f).value=x[f]||'';$('body').value=x.body||x.details||'';ch=x.state?x.state.split(','):[];chips();$('fh').textContent='Edit post';$('add').textContent='Save changes';$('cancel').hidden=false;$('fh').scrollIntoView();$('title').focus({preventScroll:true})}
+if(b.id==='cancel')clear();if(b.id==='addsec')sec().querySelector('input').focus();if('x'in d)b.closest('.sc').remove();if('f'in d){pbox=b.closest('[data-pic]');fp.click()}
+if(d.e){const[k,i]=d.e.split(','),x=D[k][i];form(k==='events'?x.kind:'note');clear();ed={k,i:+i,x};for(const f of['title','date','until','time','place','address','link','image','imageText'])$(f).value=x[f]||'';$('body').value=x.body||x.details||'';(x.sections||[]).forEach(s=>sec(s));ch=x.state?x.state.split(','):[];chips();$('fh').textContent='Edit post';$('add').textContent='Save changes';$('cancel').hidden=false;$('fh').scrollIntoView();$('title').focus({preventScroll:true})}
 if(d.d){const[k,i]=d.d.split(',');if(confirm(`Delete "${D[k][i].title}"?`)){D[k].splice(i,1);dirty=true;clear();list();say('Deleted from the list. Copy all posts and paste them into GitHub to remove it from the app.')}}
 if(b.id==='copy'&&D){const s=JSON.stringify(D,null,2)+'\n';try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}say('Copied. Open GitHub, select everything, paste, and press Commit changes.')}});
 $('where').addEventListener('change',e=>{const v=e.target.value;if(v&&!ch.includes(v))ch.push(v);e.target.value='';chips()});
@@ -71,4 +98,34 @@ addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
 // GitHub's own copy is newer than the Pages copy just after a change.
 try{if(!own)throw 0;D=await ok(`https://api.github.com/repos/${own}/${rep}/contents/notices.json`,{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'})}catch{try{D=await ok('notices.json?'+Date.now(),{cache:'no-store'})}catch{}}
 if(D)list();else{$('add').disabled=$('copy').disabled=true;say('Could not load your posts. Check your connection and reload. If it still fails, notices.json has a mistake: open it on GitHub, choose History, and restore the last version that worked.')}})();
+</script>
+<script>
+{const C={"businesses": ["Markets", "Restaurants", "Barber shops", "Hair salons & stylists", "Shipping", "Trucking", "Mechanics", "Travel & tours", "Legal", "Tutoring", "Other"], "churches": ["Methodist", "Pentecostal & charismatic", "Presbyterian", "Adventist", "Catholic", "Baptist & other"], "health": ["Clinics", "Medical transport", "Home care"], "associations": ["Embassy and consulates", "Councils and umbrella groups", "Hometown and culture", "Social and service"]},K=Object.keys(C),one={businesses:'Business',churches:'Church',health:'Health care',associations:'Association'},all=P.flatMap(g=>g[1]);
+let L=null,M=null,lk='businesses',le=null,ld=false;const tell=t=>$('l-msg').textContent=t,val=i=>$('l-'+i).value.trim();
+const mode=m=>{for(const x of['posts','listings'])$(x).hidden=x!==m;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
+$('l-state').innerHTML='<option value="">Choose</option>'+P.map(([g,a])=>`<optgroup label="${g}">${a.map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join('')}</optgroup>`).join('');
+const cities=()=>{const s=$('l-state').value,set=new Set();if(M)for(const k of K)for(const x of[...M[k],...(L?.[k]||[])])if(x.state===s)set.add(x.area);$('l-cities').innerHTML=[...set].sort().map(x=>`<option value="${esc(x)}">`).join('')};
+function kindOf(k){lk=k;document.querySelectorAll('[data-lk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lk===k));$('l-cat').innerHTML=C[k].map(x=>`<option>${esc(x)}</option>`).join('');const a=k==='associations';document.querySelectorAll('.li').forEach(x=>x.hidden=a);document.querySelectorAll('.as').forEach(x=>x.hidden=!a);$('l-nl').textContent=a?'About the group':'Short description'}
+function wipe(){le=null;const s=$('l-state').value;$('lf').reset();$('l-state').value=s;$('lh').textContent='New listing';$('l-add').textContent='Add to list';$('l-cancel').hidden=true}
+function show(){const r=K.flatMap(k=>L[k].map((x,i)=>[x,k,i]));$('l-list').innerHTML=r.map(([x,k,i])=>`<article class="it"><h3>${esc(x.name)}</h3><p class="mut">${one[k]}, ${esc(x.category||x.group)}. ${esc(x.area)}, ${esc(nm(x.state))}. ${esc(x.phone)}</p><div class="row"><button type="button" data-le="${k},${i}">Edit</button><button type="button" data-ld="${k},${i}">Delete</button></div></article>`).join('')||'<p class="mut">Nothing yet. The listings that came with the app are not shown here.</p>';$('l-un').textContent=ld?'You have changes that are not in the app yet.':'';cities()}
+const dig=s=>String(s||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+$('l-state').addEventListener('change',cities);
+$('lf').addEventListener('submit',e=>{e.preventDefault();if(!L)return;const name=val('name'),area=val('area'),state=val('state'),phone=val('phone');if(!name||!area||!state){tell('Add a name, city, and state or country.');return}
+const twin=!le&&K.flatMap(k=>[...(M?M[k]:[]),...L[k]]).find(x=>x.state===state&&(x.name.toLowerCase()===name.toLowerCase()||dig(phone).length>6&&dig(x.phone)===dig(phone)));
+if(twin&&!confirm(`"${twin.name}" in ${twin.area} is already in the app. Add this one too?`))return;
+const id=le?.x.id||'added-'+Date.now().toString(36),where=area+', '+(state.length===2?state:nm(state));
+const o=lk==='associations'?{id,name,area,group:val('cat'),about:val('note'),phone,website:val('web'),state}:{id,category:val('cat'),area,name,address:val('address')||where,phone,tag:val('tag'),note:val('note'),state};
+if(le&&le.k===lk)L[lk][le.i]=o;else{if(le)L[le.k].splice(le.i,1);L[lk].unshift(o)}ld=true;wipe();show();tell(`"${name}" is in the list. Now copy all listings and paste them into GitHub.`)});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.m)mode(d.m);if(d.lk)kindOf(d.lk);if(b.id==='l-cancel')wipe();
+if(d.le){const[k,i]=d.le.split(','),x=L[k][i];wipe();kindOf(k);le={k,i:+i,x};const s={name:x.name,cat:x.category||x.group,state:x.state,area:x.area,address:x.address||'',phone:x.phone,tag:x.tag||'Ghanaian',web:x.website||'',note:x.note??x.about??''};for(const f in s)$('l-'+f).value=s[f];$('lh').textContent='Edit listing';$('l-add').textContent='Save changes';$('l-cancel').hidden=false;$('lh').scrollIntoView();$('l-name').focus({preventScroll:true})}
+if(d.ld){const[k,i]=d.ld.split(',');if(confirm(`Delete "${L[k][i].name}"?`)){L[k].splice(i,1);ld=true;wipe();show();tell('Deleted from the list. Copy all listings and paste them into GitHub to remove it from the app.')}}
+if(b.id==='l-copy'&&L){const s=JSON.stringify(L,null,2)+'\n';try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}tell('Copied. Open GitHub, select everything, paste, and press Commit changes.')}});
+addEventListener('beforeunload',e=>{if(ld)e.preventDefault()});
+(async()=>{kindOf('businesses');let fresh=false;const read=async(u,o)=>{const r=await fetch(u,o);if(r.status===404)return null;if(!r.ok)throw 0;const j=await r.json(),n={};for(const k of K){if(j[k]!==undefined&&!Array.isArray(j[k]))throw 0;n[k]=j[k]||[]}return n};
+try{if(!own)throw 0;L=await read(`https://api.github.com/repos/${own}/${rep}/contents/listings.json`,{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});fresh=!L}catch{try{L=await read('listings.json?'+Date.now(),{cache:'no-store'});fresh=!L}catch{L=null;fresh=false}}
+if(fresh)L=Object.fromEntries(K.map(k=>[k,[]]));
+if(own)$('l-gh').href=fresh?`https://github.com/${own}/${rep}/new/main?filename=listings.json`:`https://github.com/${own}/${rep}/edit/main/listings.json`;else $('l-gh').hidden=true;
+if(L)show();else{$('l-add').disabled=$('l-copy').disabled=true;tell('Could not load your listings. Check your connection and reload. If it still fails, listings.json has a mistake: open it on GitHub, choose History, and restore the last version that worked.')}
+try{M=await read('content.json');cities()}catch{}})()}
 </script></body></html>
